@@ -9,7 +9,8 @@ import javax.sound.sampled.Clip;
 public class Sound {
 
     Clip clip;
-    URL soundURL[] = new URL[30];
+    URL[] soundURL = new URL[30];
+    Clip[] clips = new Clip[30];
 
     public Sound() {
 
@@ -32,34 +33,47 @@ public class Sound {
         soundURL[16] = getClass().getResource("/res/sound/gameover.wav");
         soundURL[17] = getClass().getResource("/res/sound/levelup.wav");
         soundURL[18] = getClass().getResource("/res/sound/sleep.wav");
+
+        preloadClips();
+    }
+
+    private void preloadClips() {
+        for (int i = 0; i < soundURL.length; i++) {
+            if (soundURL[i] == null) {
+                continue;
+            }
+            try (AudioInputStream ais = AudioSystem.getAudioInputStream(soundURL[i])) {
+                Clip c = AudioSystem.getClip();
+                c.open(ais);
+                clips[i] = c;
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
     }
 
     public void setFile(int i) {
 
-        if (i < 0 || i >= soundURL.length || soundURL[i] == null) {
+        if (i < 0 || i >= clips.length || clips[i] == null) {
+            clip = null;
             return;
         }
 
-        try {
-            if (clip != null && clip.isOpen()) {
-                clip.close();
-            }
-            AudioInputStream ais = AudioSystem.getAudioInputStream(soundURL[i]);
-            clip = AudioSystem.getClip();
-            clip.open(ais);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        clip = clips[i];
+        clip.stop();
+        clip.setFramePosition(0);
     }
 
     public void play() {
         if (clip != null) {
+            clip.setFramePosition(0);
             clip.start();
         }
     }
 
     public void loop() {
         if (clip != null) {
+            clip.setFramePosition(0);
             clip.loop(Clip.LOOP_CONTINUOUSLY);
         }
     }

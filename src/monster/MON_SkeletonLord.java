@@ -24,17 +24,17 @@ public class MON_SkeletonLord extends Entity {
         exp = 50;
         boss = true;
 
-        solidArea.x = 24;
-        solidArea.y = 48;
-        solidArea.width = 48;
-        solidArea.height = 36;
+        solidArea.x = 20;
+        solidArea.y = 36;
+        solidArea.width = 56;
+        solidArea.height = 44;
         solidAreaDefaultX = solidArea.x;
         solidAreaDefaultY = solidArea.y;
 
-        attackArea.width = 72;
-        attackArea.height = 72;
+        attackArea.width = 48;
+        attackArea.height = 48;
         motion1_duration = 10;
-        motion2_duration = 45;
+        motion2_duration = 35;
 
         getImage();
     }
@@ -52,14 +52,14 @@ public class MON_SkeletonLord extends Entity {
         right1 = setup("res/monsters/skeletonlord_right_1", size, size);
         right2 = setup("res/monsters/skeletonlord_right_2", size, size);
 
-        attackUp1 = setup("res/monsters/skeletonlord_attack_up_1", size, size);
-        attackUp2 = setup("res/monsters/skeletonlord_attack_up_2", size, size);
-        attackDown1 = setup("res/monsters/skeletonlord_attack_down_1", size, size);
-        attackDown2 = setup("res/monsters/skeletonlord_attack_down_2", size, size);
-        attackLeft1 = setup("res/monsters/skeletonlord_attack_left_1", size, size);
-        attackLeft2 = setup("res/monsters/skeletonlord_attack_left_2", size, size);
-        attackRight1 = setup("res/monsters/skeletonlord_attack_right_1", size, size);
-        attackRight2 = setup("res/monsters/skeletonlord_attack_right_2", size, size);
+        attackUp1 = setup("res/monsters/skeletonlord_attack_up_1", size, size * 2);
+        attackUp2 = setup("res/monsters/skeletonlord_attack_up_2", size, size * 2);
+        attackDown1 = setup("res/monsters/skeletonlord_attack_down_1", size, size * 2);
+        attackDown2 = setup("res/monsters/skeletonlord_attack_down_2", size, size * 2);
+        attackLeft1 = setup("res/monsters/skeletonlord_attack_left_1", size * 2, size);
+        attackLeft2 = setup("res/monsters/skeletonlord_attack_left_2", size * 2, size);
+        attackRight1 = setup("res/monsters/skeletonlord_attack_right_1", size * 2, size);
+        attackRight2 = setup("res/monsters/skeletonlord_attack_right_2", size * 2, size);
     }
 
     public void getPhase2Image() {
@@ -75,14 +75,14 @@ public class MON_SkeletonLord extends Entity {
         right1 = setup("res/monsters/skeletonlord_phase2_right_1", size, size);
         right2 = setup("res/monsters/skeletonlord_phase2_right_2", size, size);
 
-        attackUp1 = setup("res/monsters/skeletonlord_phase2_attack_up_1", size, size);
-        attackUp2 = setup("res/monsters/skeletonlord_phase2_attack_up_2", size, size);
-        attackDown1 = setup("res/monsters/skeletonlord_phase2_attack_down_1", size, size);
-        attackDown2 = setup("res/monsters/skeletonlord_phase2_attack_down_2", size, size);
-        attackLeft1 = setup("res/monsters/skeletonlord_phase2_attack_left_1", size, size);
-        attackLeft2 = setup("res/monsters/skeletonlord_phase2_attack_left_2", size, size);
-        attackRight1 = setup("res/monsters/skeletonlord_phase2_attack_right_1", size, size);
-        attackRight2 = setup("res/monsters/skeletonlord_phase2_attack_right_2", size, size);
+        attackUp1 = setup("res/monsters/skeletonlord_phase2_attack_up_1", size, size * 2);
+        attackUp2 = setup("res/monsters/skeletonlord_phase2_attack_up_2", size, size * 2);
+        attackDown1 = setup("res/monsters/skeletonlord_attack_down_1", size, size * 2);
+        attackDown2 = setup("res/monsters/skeletonlord_phase2_attack_down_2", size, size * 2);
+        attackLeft1 = setup("res/monsters/skeletonlord_phase2_attack_left_1", size * 2, size);
+        attackLeft2 = setup("res/monsters/skeletonlord_phase2_attack_left_2", size * 2, size);
+        attackRight1 = setup("res/monsters/skeletonlord_phase2_attack_right_1", size * 2, size);
+        attackRight2 = setup("res/monsters/skeletonlord_phase2_attack_right_2", size * 2, size);
     }
 
     @Override
